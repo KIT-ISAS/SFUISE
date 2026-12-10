@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<!-- Same nodes as sfuise/launch/sfuise_test_*.launch, without rviz and the static TF publisher. -->
+<launch>
+    <arg name="config"/>
+    <arg name="anchor_path" default="none"/>
+    <node pkg="sfuise" type="EstimationInterface" name="EstimationInterface" output="screen" required="true">
+        <rosparam command="load" file="$(arg config)"/>
+        <param name="anchor_path" value="$(arg anchor_path)" if="$(eval anchor_path != 'none')"/>
+    </node>
+    <node pkg="sfuise" type="SplineFusion" name="SplineFusion" output="screen" required="true">
+        <rosparam command="load" file="$(arg config)"/>
+    </node>
+</launch>
